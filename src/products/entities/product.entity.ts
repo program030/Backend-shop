@@ -1,0 +1,22 @@
+// src/products/entities/product.entity.ts
+import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
+import { HydratedDocument } from 'mongoose';
+
+export type ProductDocument = HydratedDocument<Product>;
+
+@Schema({ timestamps: true })
+export class Product {
+  @Prop({ required: true })
+  name: string;
+
+  @Prop({ required: true, min: 0, type: Number, default: 0 })
+  price: number;
+
+  @Prop()
+  description: string;
+
+  @Prop() // เก็บ path ของไฟล์ เช่น 'uploads/products/xxx.jpg'
+  imageUrl: string;
+}
+
+export const ProductSchema = SchemaFactory.createForClass(Product);
